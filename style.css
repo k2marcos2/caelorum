@@ -1,0 +1,190 @@
+:root {
+    --netflix-red: #e50914;
+    --dark-bg: #141414;
+    --dark-card-bg: #222;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Tema Netflix */
+.netflix-theme {
+    background-color: var(--dark-bg);
+    color: #fff;
+}
+
+.page-content {
+    flex: 1 0 auto;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+header {
+    background-color: transparent;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--netflix-red);
+    text-decoration: none;
+}
+
+/* Seção de Destaque (Hero Banner) */
+.hero-banner {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 5%;
+}
+
+.hero-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.hero-details {
+    max-width: 500px;
+}
+
+.hero-details h1 {
+    font-size: 3rem;
+    margin: 0;
+}
+
+.hero-details p {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+/* Lista de Livros em grade */
+.book-list-section {
+    margin-top: 3rem;
+}
+
+.book-list-section h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.book-card {
+    background-color: var(--dark-card-bg);
+    border-radius: 5px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.book-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.book-card img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.book-info {
+    padding: 1rem;
+}
+
+.book-info h3 {
+    font-size: 1.2rem;
+    margin: 0 0 0.5rem;
+}
+
+.book-info .author {
+    font-size: 0.9rem;
+    color: #aaa;
+    margin: 0 0 1rem;
+}
+
+.book-info .price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.buy-button {
+    background-color: var(--netflix-red);
+    color: #fff;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.buy-button:hover {
+    background-color: #a8000b;
+}
+
+footer {
+    text-align: center;
+    padding: 1rem 0;
+    background-color: #000;
+    color: #777;
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+/* Adaptações para telas menores */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1rem;
+    }
+
+    .hero-banner {
+        height: 300px;
+    }
+
+    .hero-details h1 {
+        font-size: 2rem;
+    }
+
+    .hero-details p {
+        font-size: 1rem;
+    }
+}
