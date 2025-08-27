@@ -25,4 +25,22 @@ document.addEventListener('DOMContentLoaded', function() {
             cartCount.textContent = cart.length;
         }
     }
+    // Mostrar/ocultar navbar ao rolar
+let lastScrollTop = 0;
+const header = document.querySelector("header");
+
+window.addEventListener("scroll", () => {
+    let currentScroll = window.scrollY;
+
+    if (currentScroll > lastScrollTop) {
+        // descendo → esconde
+        header.classList.add("hide");
+    } else {
+        // subindo → mostra
+        header.classList.remove("hide");
+    }
+
+    lastScrollTop = currentScroll <= 0 ? 0 : currentScroll; // evita valores negativos
+});
+
 });
