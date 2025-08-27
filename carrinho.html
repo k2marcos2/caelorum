@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Carrinho - Sua Loja de Livros</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="netflix-theme">
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">Sua Loja de Livros</a>
+            <a href="checkout.html">Finalizar Compra</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Seu Carrinho</h1>
+        <div id="cart-items"></div>
+        <h2 id="total"></h2>
+    </main>
+
+    <script>
+        const cartItemsDiv = document.getElementById('cart-items');
+        const totalEl = document.getElementById('total');
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        if (cart.length === 0) {
+            cartItemsDiv.innerHTML = "<p>Seu carrinho está vazio.</p>";
+        } else {
+            let total = 0;
+            cartItemsDiv.innerHTML = cart.map(item => {
+                total += item.price;
+                return `
+                    <div class="cart-item">
+                        <h3>${item.title}</h3>
+                        <span class="price">R$ ${item.price.toFixed(2)}</span>
+                    </div>
+                `;
+
+            }).join("");
+            totalEl.innerText = `Total: R$ ${total.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>
